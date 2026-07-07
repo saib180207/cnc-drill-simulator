@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>CNC Drill Simulator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>CNC DRILLING SIMULATOR</h1>
+    <span>v1.0</span>
+  </header>
+
+  <main>
+    <section class="panel left">
+      <h2>PROGRAMA G-CODE</h2>
+
+      <textarea id="gcode">G21
+G90
+G00 X20 Y20 Z10
+M03 S1200
+G81 X20 Y20 Z-10
+G81 X80 Y20 Z-10
+G81 X80 Y60 Z-10
+G81 X20 Y60 Z-10
+G80
+M05
+M30</textarea>
+
+      <button id="startBtn">Iniciar simulación</button>
+    </section>
+
+    <section class="panel center">
+      <h2>VISTA 3D</h2>
+      <div id="viewer"></div>
+    </section>
+
+    <section class="panel right">
+      <h2>COORDENADAS</h2>
+      <p>X: <span id="xVal">0</span> mm</p>
+      <p>Y: <span id="yVal">0</span> mm</p>
+      <p>Z: <span id="zVal">0</span> mm</p>
+
+      <h2>ESTADO</h2>
+      <p id="status">Esperando...</p>
+    </section>
+  </main>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
